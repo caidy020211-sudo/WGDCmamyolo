@@ -1,0 +1,17 @@
+model:
+  name: WaveMamYOLO
+  num_classes: 80
+  in_channels: 3
+  widths: [64, 128, 256, 512]
+  depths: [3, 6, 6, 3]
+  neck_channels: 256
+
+replacement:
+  backbone:
+    old: ODSSBlock
+    new: WGSS2DBlock
+    note: "Use WG-SS2D mainly in L2/L3; L1 can be lite/no-wavelet."
+  neck:
+    old: "Conv/C2f after PAFPN concat"
+    new: PFESAv2
+    note: "Insert PFESA-v2 at concat fusion nodes, especially P3/P4."
